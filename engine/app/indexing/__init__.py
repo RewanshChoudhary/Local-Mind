@@ -1,0 +1,1 @@
+"""LocalMind indexing pipeline."""
