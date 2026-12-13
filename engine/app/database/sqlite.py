@@ -1,7 +1,15 @@
 import sqlite3
+import dotenv
+import os
 
-def get_db_connection(db_name="app.db"):
-    conn = sqlite3.connect(db_name)
+
+
+dotenv.load_dotenv()
+
+DB_PATH=os.getenv("DB_PATH")
+
+def get_db_connection():
+    conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
 
