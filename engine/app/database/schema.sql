@@ -1,5 +1,5 @@
 
-"""For folder registeration  and look  up """
+
 CREATE TABLE IF NOT EXISTS folders (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     path TEXT NOT NULL UNIQUE,
