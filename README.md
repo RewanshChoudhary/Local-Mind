@@ -6,25 +6,14 @@ Local-first AI knowledge assistant.
 
 ```
 localmind/
-├── engine/            # Python backend engine
+├── engine/            # Python backend and its tests
 │   ├── app/           # Application source
-│   │   ├── api/       # API routes
-│   │   ├── core/      # Core logic
-│   │   ├── database/  # Database models & connection
-│   │   ├── extractors/# Document extractors
-│   │   ├── indexing/  # Indexing pipeline
-│   │   ├── embeddings/# Embedding models
-│   │   ├── retrieval/ # Retrieval layer
-│   │   ├── workers/   # Background workers
-│   │   └── main.py    # Entry point
 │   ├── tests/         # Test suite
-│   ├── requirements.txt
-│   └── pyproject.toml
-├── desktop/           # React desktop application
+│   └── pyproject.toml # Backend dependencies and tooling
+├── desktop/           # Desktop application
 ├── benchmarks/        # Performance benchmarks
 ├── scripts/           # Utility scripts
 ├── docs/              # Documentation
-├── .gitignore
 └── README.md
 ```
 
@@ -34,8 +23,8 @@ localmind/
 
 ```bash
 cd engine
-pip install -r requirements.txt
-python app/main.py
+pip install -e .
+uvicorn app.main:app --reload
 ```
 
 ### Desktop
