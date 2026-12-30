@@ -106,3 +106,16 @@ def get_folder_by_id(id: int):
         )
 
     return result
+
+@router.delete("/folders/{id}")
+def delete_folder(id : int):
+    query="Delete from folder where id = ? "
+    deleted=sqlite.execute_writes(
+        "Delete from folders where id = ? "
+        ,(id,)
+    )
+    if(deleted==0):
+        raise HTTPException(status_code=404,detail="Folder not found")
+    
+    
+    
