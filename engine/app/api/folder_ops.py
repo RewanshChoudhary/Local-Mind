@@ -22,14 +22,12 @@ logger = logging.getLogger(__name__)
 def register_folder(folder: Folder):
     """Registers a new folder inside the SQLite database."""
 
-    #  Reject empty paths
     if not folder.path.strip():
         raise HTTPException(
             status_code=400,
             detail="Folder path cannot be empty"
         )
 
-    #  Normalize the path
     try:
         normalized_path = Path(folder.path).expanduser().resolve(
             strict=True
@@ -53,14 +51,12 @@ def register_folder(folder: Folder):
             detail="Invalid folder path"
         )
 
-    #  Check whether it is a directory
     if not normalized_path.is_dir():
         raise HTTPException(
             status_code=400,
             detail="Provided path is not a directory"
         )
 
-    #  Check permissions
     if not os.access(normalized_path, os.R_OK | os.X_OK):
         logger.warning("Directory access denied")
 
@@ -71,7 +67,6 @@ def register_folder(folder: Folder):
 
     path = str(normalized_path)
 
-    #  Check for duplicate registration
     query = "SELECT id FROM Folders WHERE path = ?"
     existing = sqlite.execute_query(query, (path,))
 
@@ -81,7 +76,6 @@ def register_folder(folder: Folder):
             detail="Folder is already registered"
         )
 
-    #  Register the folder
     query = "INSERT INTO Folders (name, path) VALUES (?, ?)"
     sqlite.execute_query(query, (folder.name, path))
 

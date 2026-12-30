@@ -1,4 +1,3 @@
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -17,37 +16,30 @@ var/
 *.egg
 MANIFEST
 
-# Virtual environments
 .venv/
 venv/
 ENV/
 env/
 
-# IDE
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 
-# OS
 .DS_Store
 Thumbs.db
 
-# Environment files
 .env
 .env.local
 
-# Logs
 *.log
 
-# Local runtime data
 *.db
 *.db-journal
 *.db-shm
 *.db-wal
 
-# Desktop app
 desktop/node_modules/
 desktop/.next/
 desktop/dist/
